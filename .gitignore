@@ -10,3 +10,4 @@ database/liquibase/lib/*.jar
 .env
 .env.secret
 lib/
+*.dec

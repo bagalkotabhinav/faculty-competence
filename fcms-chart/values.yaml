@@ -1,0 +1,9 @@
+replicaCount: 1
+image: "abhinavbagalkot/research_profile_analytics_platform@sha256:b73c561f9a8c39856e5269e52e635656dbd62730f23e0f1801ef9088c5e0b586"
+
+data:
+  DB_DIALECT: "mysql"
+  DB_HOST: "192.168.1.50"
+  DB_NAME: "faculty_db"
+  DB_PORT: "3306"
+  PORT: "5000"

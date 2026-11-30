@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fcms-deploy
+  namespace: fcms
+# details about this deployment
+spec:
+  replicas: {{.Values.replicaCount}}
+  # this deployment will manage pods with this label. must match label with template
+  selector:
+    matchLabels:
+      app: fcms-deploy
+  template:
+    # stamp all pods this deployment will create with the below label
+    metadata:
+      labels:
+        app: fcms-deploy
+    # each pod will run container with the below details
+    spec:
+      containers:
+      - image: {{.Values.image}}
+        name: fcms-backend
+        envFrom:
+          - configMapRef:
+              name: fcms-config
+          - secretRef:
+              name: fcms-secret
