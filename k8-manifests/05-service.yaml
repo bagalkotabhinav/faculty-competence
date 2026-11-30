@@ -5,7 +5,7 @@ metadata:
   namespace: fcms
 # details about this service
 spec:
-  type: NodePort
+  type: ClusterIP
   # this service will map to pods having this label (spec.template.metadata in deployment must match)
   selector:
     app: fcms-deploy
