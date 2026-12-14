@@ -3,7 +3,7 @@ image: "abhinavbagalkot/research_profile_analytics_platform@sha256:b73c561f9a8c3
 
 data:
   DB_DIALECT: "mysql"
-  DB_HOST: "192.168.1.50"
+  DB_HOST: "192.168.1.58"
   DB_NAME: "faculty_db"
   DB_PORT: "3306"
   PORT: "5000"
