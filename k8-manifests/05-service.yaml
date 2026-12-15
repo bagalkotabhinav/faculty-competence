@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: fcms-service
   namespace: fcms
+  labels:
+    app: fcms-deploy
 # details about this service
 spec:
   type: ClusterIP
@@ -15,3 +17,7 @@ spec:
     protocol: TCP
     port: 5000
     targetPort: 5000
+  - name: http
+    protocol: TCP
+    port: 5000
+    targetPort: http

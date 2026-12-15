@@ -6,6 +6,7 @@ const rateLimit = require('express-rate-limit');
 const hpp = require('hpp');
 const { setTimeout: delay } = require('node:timers/promises');
 const config = require('./config/runtime');
+const { metricsMiddleware, metricsHandler } = require('./metrics');
 
 if (config.missing.length) {
   console.error(JSON.stringify({
@@ -27,6 +28,8 @@ app.set('trust proxy', config.app.trustProxy);
 
 app.use(helmet());
 app.use(hpp());
+app.use(metricsMiddleware);
+app.get('/metrics', metricsHandler);
 
 // Avoid logging query strings, which may contain sensitive values.
 app.use(morgan((tokens, req, res) => JSON.stringify({

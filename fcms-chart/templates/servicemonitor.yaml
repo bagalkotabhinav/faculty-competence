@@ -1,0 +1,14 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: backend
+  labels:
+    release: {{ .Values.prometheus.release }}
+spec:
+  selector:
+    matchLabels:
+      app: fcms-deploy
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

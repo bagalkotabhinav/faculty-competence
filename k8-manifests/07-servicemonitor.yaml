@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: fcms-backend
+  namespace: fcms
+  labels:
+    release: prometheus   # from: helm list -n prometheus
+spec:
+  selector:
+    matchLabels:
+      app: fcms-deploy        # must match the labels on the Service
+  namespaceSelector:
+    matchNames:
+      - fcms                  # namespace where the Service lives
+  endpoints:
+    - port: http              # the Service's port NAME, not the number
+      path: /metrics
+      interval: 15s
