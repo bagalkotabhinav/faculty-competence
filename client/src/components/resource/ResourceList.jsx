@@ -23,10 +23,9 @@ const ResourceList = ({ resource }) => {
     context.data.getResources(resource, authUser.token)
       .then(response => {
 
-        const userItems = response.filter(item => item.userid === authUser.id);
-
-        setItems(userItems);
-        setFilteredItems(userItems);
+        // The API already returns only the authenticated user's records.
+        setItems(response);
+        setFilteredItems(response);
         setIsLoading(false);
 
       })

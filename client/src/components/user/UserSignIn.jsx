@@ -60,7 +60,7 @@ const UserSignIn = () => {
       <div className="bg-white p-8 rounded-lg shadow-md w-96">
         <h1 className="text-2xl font-bold mb-6 text-center text-gray-800">Sign In</h1>
         {errors.length ? (
-          <div className="validation--errors mb-4 text-red-500">
+          <div className="mb-4 text-red-500">
             <h3 className="text-lg font-bold">Sign in unsuccessful</h3>
             <p>Please check your email address and password and try again.</p>
           </div>

@@ -66,14 +66,11 @@ export default function Dashboard() {
 
       try {
 
-        const fetchedData = await Promise.all(
+        // The API already scopes every list to the authenticated user.
+        const filteredData = await Promise.all(
           resources.map(r =>
             context.data.getResources(r, authUser.token)
           )
-        );
-
-        const filteredData = fetchedData.map(items =>
-          items.filter(i => i.userid === authUser.id)
         );
 
         const countsObject = {};

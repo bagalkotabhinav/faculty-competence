@@ -74,7 +74,7 @@ const UserSignUp = () => {
       <div className="bg-white p-8 rounded-lg shadow-md w-96">
         <h1 className="text-2xl font-bold mb-6 text-center text-gray-800">Sign Up</h1>
         {errors.length ? (
-          <div className="validation--errors mb-4 text-red-500">
+          <div className="mb-4 text-red-500">
             <h3 className="text-lg font-bold">Validation Errors</h3>
             <ul>
               {errors.map((error, i) => (
