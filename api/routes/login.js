@@ -13,6 +13,10 @@ const loginLimiter = rateLimit({
   max: 20
 });
 
+// A valid hash of a random value, compared against when no user is found, so
+// that a missing account and a wrong password take the same amount of time.
+const DUMMY_HASH = bcrypt.hashSync('no-such-user-placeholder', 10);
+
 /**
  * POST /login
  *
@@ -34,7 +38,7 @@ router.post('/login', loginLimiter, asyncHandler(async (req, res) => {
 
   // Verify the password even when the user is missing, using a throwaway hash,
   // so the response time does not reveal whether the email exists.
-  const hash = user ? user.password : '$2b$10$invalidinvalidinvalidinvalidinvalidinvalidinvalidinv';
+  const hash = user ? user.password : DUMMY_HASH;
   const isValid = await bcrypt.compare(password, hash);
 
   if (!user || !isValid) {
