@@ -1,10 +1,9 @@
 import React from 'react';
 
 const Loading = () => (
-  <div className="min-h-[60vh] flex items-center justify-center">
-    <h2 className="text-2xl font-semibold text-gray-600">
-      <span role="img" aria-label="stack of books">&#x1f4da;</span> Loading...
-    </h2>
+  <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4" role="status" aria-live="polite">
+    <span className="h-10 w-10 animate-spin rounded-full border-[3px] border-slate-200 border-t-brand-600" />
+    <p className="text-sm font-medium text-slate-500">Loading…</p>
   </div>
 );
 

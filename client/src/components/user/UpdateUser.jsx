@@ -80,54 +80,46 @@ const UpdateUser = () => {
   if (isLoading) return <Loading />;
 
   return (
-    <div className="max-w-2xl mx-auto p-6">
-      <div className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-2xl font-bold mb-6 text-gray-800">Update Profile</h2>
+    <div className="page-narrow animate-fade-in-up">
+      <div className="mb-6">
+        <h1 className="page-title">Update Profile</h1>
+        <p className="page-subtitle">Keep your faculty details up to date.</p>
+      </div>
 
+      <div className="card p-6 sm:p-8">
         {errors.length > 0 && (
-          <div className="mb-6 rounded-md border border-red-200 bg-red-50 p-4">
-            <h3 className="text-lg font-semibold text-red-700 mb-2">Validation Errors</h3>
-            <ul className="list-disc list-inside text-sm text-red-600 space-y-1">
+          <div className="errors">
+            <h3 className="errors-title">Please fix the following:</h3>
+            <ul className="errors-list">
               {errors.map((error, i) => <li key={i}>{error}</li>)}
             </ul>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {FIELDS.map(field => (
-            <div key={field.name}>
-              <label
-                htmlFor={field.name}
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
-                {field.label}
-              </label>
-              <input
-                id={field.name}
-                name={field.name}
-                type={field.type}
-                value={user[field.name] || ''}
-                onChange={handleChange}
-                placeholder={field.placeholder}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-          ))}
+        <form onSubmit={handleSubmit}>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {FIELDS.map(field => {
+              const isWide = field.name === 'areasOfInterest' || field.name === 'homepage';
+              return (
+                <div key={field.name} className={isWide ? 'sm:col-span-2' : ''}>
+                  <label htmlFor={field.name} className="label">{field.label}</label>
+                  <input
+                    id={field.name}
+                    name={field.name}
+                    type={field.type}
+                    value={user[field.name] || ''}
+                    onChange={handleChange}
+                    placeholder={field.placeholder}
+                    className="input"
+                  />
+                </div>
+              );
+            })}
+          </div>
 
-          <div className="flex flex-wrap gap-3 pt-2">
-            <button
-              type="submit"
-              className="py-2 px-4 rounded-md text-white bg-blue-600 hover:bg-blue-700"
-            >
-              Update Profile
-            </button>
-            <button
-              type="button"
-              onClick={handleCancel}
-              className="py-2 px-4 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-gray-50"
-            >
-              Cancel
-            </button>
+          <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-100 pt-6">
+            <button type="submit" className="btn btn-primary">Save changes</button>
+            <button type="button" onClick={handleCancel} className="btn btn-secondary">Cancel</button>
           </div>
         </form>
       </div>

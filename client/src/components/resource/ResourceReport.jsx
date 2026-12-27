@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { FileDown, ArrowLeft } from "lucide-react";
 import Context from "../../Context";
 import Loading from "../layout/Loading";
 import { resourceConfig } from "../../resources/config";
@@ -31,27 +32,23 @@ const ResourceReport = ({ resource }) => {
 
   return (
 
-    <div className="max-w-4xl mx-auto p-8">
+    <div className="mx-auto max-w-4xl px-4 py-8">
 
       {/* Toolbar — excluded from the printed/PDF output */}
-      <div className="no-print flex flex-wrap gap-3 mb-6">
-        <button
-          onClick={() => window.print()}
-          className="py-2 px-4 rounded-md text-white bg-blue-600 hover:bg-blue-700"
-        >
+      <div className="no-print mb-6 flex flex-wrap gap-2">
+        <button onClick={() => window.print()} className="btn btn-primary">
+          <FileDown className="h-4 w-4" />
           Download PDF
         </button>
-        <button
-          onClick={() => navigate(`/${resource}`)}
-          className="py-2 px-4 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-gray-50"
-        >
+        <button onClick={() => navigate(`/${resource}`)} className="btn btn-secondary">
+          <ArrowLeft className="h-4 w-4" />
           Back
         </button>
       </div>
 
-      <div className="bg-white text-black p-8">
+      <div className="card bg-white p-8 text-black print:border-0 print:shadow-none">
 
-        <h1 className="text-3xl font-bold mb-6 border-b-4 border-black pb-4 text-center">
+        <h1 className="mb-6 border-b-2 border-slate-800 pb-4 text-center text-3xl font-bold">
           {config.title} Report
         </h1>
 

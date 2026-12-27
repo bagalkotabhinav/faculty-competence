@@ -1,20 +1,21 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Compass } from 'lucide-react';
 
 const NotFound = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-[70vh] flex items-center justify-center p-6">
-      <div className="bg-white rounded-lg shadow-md p-8 max-w-md w-full text-center">
-        <h2 className="text-2xl font-bold mb-3 text-gray-800">Not Found</h2>
-        <p className="text-gray-600 mb-6">
+    <div className="flex min-h-[70vh] items-center justify-center px-4">
+      <div className="card w-full max-w-md p-8 text-center">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-50 text-brand-600">
+          <Compass className="h-7 w-7" />
+        </span>
+        <h2 className="mt-5 text-xl font-bold text-slate-900">Page not found</h2>
+        <p className="mt-2 text-sm text-slate-500">
           Sorry! We couldn't find the page you're looking for.
         </p>
-        <button
-          className="py-2 px-4 rounded-md text-white bg-blue-600 hover:bg-blue-700"
-          onClick={() => navigate('/')}
-        >
+        <button className="btn btn-primary mt-6" onClick={() => navigate('/')}>
           Back to Home
         </button>
       </div>

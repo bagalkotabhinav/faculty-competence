@@ -33,11 +33,11 @@ function App() {
   const isReportPage = location.pathname.endsWith("/report");
 
   return (
-    <div id="root">
+    <div className="flex min-h-screen flex-col">
 
       {!isReportPage && <Header />}
 
-      <main>
+      <main className="flex-1">
         <Suspense fallback={<Loading />}>
         <Routes>
 

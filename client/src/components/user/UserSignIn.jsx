@@ -1,8 +1,7 @@
 import React, { useState, useContext } from 'react';
 import Context from '../../Context';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
-
+import { Eye, EyeOff, Lock, Mail, GraduationCap } from 'lucide-react';
 
 const UserSignIn = () => {
   const context = useContext(Context.Context);
@@ -11,29 +10,17 @@ const UserSignIn = () => {
   const [errors, setErrors] = useState([]);
   const [showPassword, setShowPassword] = useState(false);
 
-  let navigate = useNavigate();
-  let location = useLocation();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const onChange = (event) => {
-    const name = event.target.name;
-    const value = event.target.value;
-
-    if (name === 'emailAddress') {
-      setEmailAddress(value);
-    }
-
-    if (name === 'password') {
-      setPassword(value);
-    }
-  }
-
-  const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword);
-  }
+    const { name, value } = event.target;
+    if (name === 'emailAddress') setEmailAddress(value);
+    if (name === 'password') setPassword(value);
+  };
 
   const submit = (event) => {
     event.preventDefault();
-    // Navigate to where the user visited the Sign In page "from", if applicable
     const { from } = location.state || { from: { pathname: '/' } };
 
     context.actions.signIn(emailAddress, password)
@@ -48,102 +35,85 @@ const UserSignIn = () => {
         console.error(error);
         navigate('/error');
       });
-  }
-
-  const cancel = (event) => {
-    event.preventDefault();
-    navigate('/');
-  }
+  };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white p-8 rounded-lg shadow-md w-96">
-        <h1 className="text-2xl font-bold mb-6 text-center text-gray-800">Sign In</h1>
-        {errors.length ? (
-          <div className="mb-4 text-red-500">
-            <h3 className="text-lg font-bold">Sign in unsuccessful</h3>
-            <p>Please check your email address and password and try again.</p>
-          </div>
-        ) : null}
-        <form className="space-y-4" onSubmit={submit}>
-          <div className="relative">
-            <label htmlFor="emailAddress" className="block text-sm font-medium text-gray-700 mb-1">
-              Email Address
-            </label>
-            <div className="relative">
-              <input
-                id="emailAddress"
-                name="emailAddress"
-                type="email"
-                value={emailAddress}
-                onChange={onChange}
-                required
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 pl-10"
-                placeholder="Enter your email"
-              />
-              <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
-            </div>
-          </div>
-          <div className="relative">
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-              Password
-            </label>
-            <div className="relative">
-              <input
-                id="password"
-                name="password"
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={onChange}
-                required
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 pl-10 pr-10"
-                placeholder="Enter your password"
-              />
-              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
-              <button
-                type="button"
-                onClick={togglePasswordVisibility}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 focus:outline-none"
-              >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-          </div>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-            </div>
-            <div className="text-sm">
-            </div>
-          </div>
-          <div>
-            <button
-              type="submit"
-              className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-            >
-              Sign In
-            </button>
-          </div>
-          <div>
-            <button
-              type="button"
-              onClick={cancel}
-              className="w-full flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-300"
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
-        <div className="mt-6 text-center">
-          <p className="text-sm text-gray-600">
-            Don't have an account?{' '}
-            <Link to='/signup' className="font-medium text-blue-600 hover:text-blue-500">
-              Sign up
-            </Link>
-          </p>
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-10">
+      <div className="w-full max-w-md animate-fade-in-up">
+        <div className="mb-6 flex flex-col items-center text-center">
+          <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md">
+            <GraduationCap className="h-6 w-6" />
+          </span>
+          <h1 className="mt-4 text-2xl font-bold text-slate-900">Welcome back</h1>
+          <p className="mt-1 text-sm text-slate-500">Sign in to your FCMS account</p>
         </div>
+
+        <div className="card p-6 sm:p-8">
+          {errors.length ? (
+            <div className="errors">
+              <h3 className="errors-title">Sign in unsuccessful</h3>
+              <p className="text-sm text-rose-600">
+                Please check your email address and password and try again.
+              </p>
+            </div>
+          ) : null}
+
+          <form className="space-y-4" onSubmit={submit}>
+            <div>
+              <label htmlFor="emailAddress" className="label">Email Address</label>
+              <div className="relative">
+                <Mail className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-400" />
+                <input
+                  id="emailAddress"
+                  name="emailAddress"
+                  type="email"
+                  value={emailAddress}
+                  onChange={onChange}
+                  required
+                  className="input pl-10"
+                  placeholder="you@university.edu"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="password" className="label">Password</label>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-400" />
+                <input
+                  id="password"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={onChange}
+                  required
+                  className="input pl-10 pr-10"
+                  placeholder="Enter your password"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((s) => !s)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none"
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" className="btn btn-primary w-full">Sign In</button>
+          </form>
+        </div>
+
+        <p className="mt-6 text-center text-sm text-slate-600">
+          Don't have an account?{' '}
+          <Link to="/signup" className="font-semibold text-brand-600 hover:text-brand-700">
+            Sign up
+          </Link>
+        </p>
       </div>
     </div>
   );
-}
+};
 
 export default UserSignIn;

@@ -113,77 +113,62 @@ const ResourceForm = ({ resource, mode }) => {
 
   return (
 
-    <div className="max-w-2xl mx-auto p-6">
+    <div className="page-narrow animate-fade-in-up">
 
-      <div className="bg-white rounded-lg shadow-md p-8">
-
-        <h2 className="text-2xl font-bold mb-6 text-gray-800">
+      <div className="mb-6">
+        <h1 className="page-title">
+          {mode === "create" ? `New ${config.title}` : `Edit ${config.title}`}
+        </h1>
+        <p className="page-subtitle">
           {mode === "create"
-            ? `Create ${config.title}`
-            : `Update ${config.title}`}
-        </h2>
+            ? `Add a new ${config.title.toLowerCase()} to your profile.`
+            : `Update the details of this ${config.title.toLowerCase()}.`}
+        </p>
+      </div>
+
+      <div className="card p-6 sm:p-8">
 
         {errors.length > 0 && (
-
-          <div className="mb-6 rounded-md border border-red-200 bg-red-50 p-4">
-
-            <h3 className="text-lg font-semibold text-red-700 mb-2">Validation Errors</h3>
-
-            <ul className="list-disc list-inside text-sm text-red-600 space-y-1">
+          <div className="errors">
+            <h3 className="errors-title">Please fix the following:</h3>
+            <ul className="errors-list">
               {errors.map((e, i) => <li key={i}>{e}</li>)}
             </ul>
-
           </div>
-
         )}
 
-        <form onSubmit={submit} className="space-y-4">
+        <form onSubmit={submit}>
 
-          {config.fields.map(field => (
+          <div className="grid gap-5 sm:grid-cols-2">
+            {config.fields.map(field => {
+              const isWide = field.name === "title" || field.name === "description";
+              return (
+                <div key={field.name} className={isWide ? "sm:col-span-2" : ""}>
+                  <label htmlFor={field.name} className="label">{field.label}</label>
+                  <input
+                    id={field.name}
+                    name={field.name}
+                    type={field.type || "text"}
+                    value={
+                      field.type === "date" && formData[field.name]
+                        ? formData[field.name].split("T")[0]
+                        : formData[field.name] || ""
+                    }
+                    onChange={change}
+                    className="input"
+                  />
+                </div>
+              );
+            })}
+          </div>
 
-            <div key={field.name}>
-
-              <label
-                htmlFor={field.name}
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
-                {field.label}
-              </label>
-
-              <input
-                id={field.name}
-                name={field.name}
-                type={field.type || "text"}
-                value={
-                  field.type === "date" && formData[field.name]
-                    ? formData[field.name].split("T")[0]
-                    : formData[field.name] || ""
-                }
-                onChange={change}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-
-            </div>
-
-          ))}
-
-          <div className="flex flex-wrap gap-3 pt-2">
-
-            <button
-              className="py-2 px-4 rounded-md text-white bg-blue-600 hover:bg-blue-700"
-              type="submit"
-            >
-              {mode === "create" ? "Create" : "Update"} {config.title}
+          <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-100 pt-6">
+            <button className="btn btn-primary" type="submit">
+              {mode === "create" ? `Create ${config.title}` : "Save changes"}
             </button>
-
-            <button
-              className="py-2 px-4 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-gray-50"
-              type="button"
-              onClick={cancel}
-            >
+            <button className="btn btn-secondary" type="button" onClick={cancel}>
               Cancel
             </button>
-
           </div>
 
         </form>

@@ -1,18 +1,19 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ShieldAlert } from 'lucide-react';
 
 const Forbidden = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-[70vh] flex items-center justify-center p-6">
-      <div className="bg-white rounded-lg shadow-md p-8 max-w-md w-full text-center">
-        <h2 className="text-2xl font-bold mb-3 text-gray-800">Forbidden</h2>
-        <p className="text-gray-600 mb-6">Oh oh! You can't access this page.</p>
-        <button
-          className="py-2 px-4 rounded-md text-white bg-blue-600 hover:bg-blue-700"
-          onClick={() => navigate('/')}
-        >
+    <div className="flex min-h-[70vh] items-center justify-center px-4">
+      <div className="card w-full max-w-md p-8 text-center">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-amber-50 text-amber-600">
+          <ShieldAlert className="h-7 w-7" />
+        </span>
+        <h2 className="mt-5 text-xl font-bold text-slate-900">Access denied</h2>
+        <p className="mt-2 text-sm text-slate-500">You don't have permission to view this page.</p>
+        <button className="btn btn-primary mt-6" onClick={() => navigate('/')}>
           Back to Home
         </button>
       </div>
