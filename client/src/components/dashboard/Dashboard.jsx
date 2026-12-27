@@ -252,11 +252,13 @@ export default function Dashboard() {
               { title: 'Conferences', key: 'conferences', icon: Briefcase, color: 'text-red-500', route: '/conferences' },
               { title: 'Patents', key: 'patents', icon: PenTool, color: 'text-pink-500', route: '/patents' },
               { title: 'Events', key: 'events', icon: BookOpen, color: 'text-blue-500', route: '/events' },
-            ].map((item, index) => (
+            ].map((item) => (
 
-              <div
-                key={index}
-                className="bg-white rounded-lg shadow p-6 cursor-pointer"
+              <button
+                key={item.key}
+                type="button"
+                aria-label={`View ${item.title}`}
+                className="bg-white rounded-lg shadow p-6 text-left w-full hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 onClick={() => handleNavigation(item.route)}
               >
 
@@ -272,7 +274,7 @@ export default function Dashboard() {
 
                 </div>
 
-              </div>
+              </button>
 
             ))}
 
@@ -363,8 +365,10 @@ export default function Dashboard() {
 
           {/* Personal Info */}
 
-          <div
-            className="col-span-full bg-white rounded-lg shadow p-6 cursor-pointer"
+          <button
+            type="button"
+            aria-label="Edit personal information"
+            className="col-span-full bg-white rounded-lg shadow p-6 text-left w-full hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             onClick={() => handleNavigation(`/user/${authUser.id}/update`)}
           >
 
@@ -377,7 +381,7 @@ export default function Dashboard() {
 
             </div>
 
-          </div>
+          </button>
 
         </div>
 

@@ -1,16 +1,29 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect } from 'react';
 import { Menu, X, LogOut, Book, Newspaper, Calendar, Home, User, Briefcase, PenTool } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import Context from '../../Context';
 
-const CustomButton = ({ children, onClick, className = '' }) => (
+const CustomButton = ({ children, onClick, className = '', ...rest }) => (
   <button
     onClick={onClick}
     className={`px-4 py-2 rounded-md transition-colors duration-200 ${className}`}
+    {...rest}
   >
     {children}
   </button>
 );
+
+// Sidebar navigation links, rendered from one definition instead of repeating
+// near-identical markup per item.
+const NAV_ITEMS = [
+  { label: 'Dashboard', icon: Home, path: '/dashboard' },
+  { label: 'Courses', icon: Book, path: '/courses' },
+  { label: 'Journals', icon: Newspaper, path: '/journals' },
+  { label: 'Books', icon: Book, path: '/books' },
+  { label: 'Conferences', icon: Briefcase, path: '/conferences' },
+  { label: 'Patents', icon: PenTool, path: '/patents' },
+  { label: 'Events', icon: Calendar, path: '/events' },
+];
 
 const Header = () => {
 
@@ -21,18 +34,23 @@ const Header = () => {
 
   const navigate = useNavigate();
 
-  const toggleSidebar = () => {
-    setIsSidebarOpen(!isSidebarOpen);
-  };
-
-  const handleSignOut = () => {
-    navigate('/signout');
-  };
+  const closeSidebar = () => setIsSidebarOpen(false);
+  const toggleSidebar = () => setIsSidebarOpen((open) => !open);
 
   const handleLinkClick = (path) => {
     navigate(path);
-    setIsSidebarOpen(false);
+    closeSidebar();
   };
+
+  // Close the sidebar on Escape for keyboard users.
+  useEffect(() => {
+    if (!isSidebarOpen) return undefined;
+    const onKeyDown = (e) => { if (e.key === 'Escape') closeSidebar(); };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isSidebarOpen]);
+
+  const navItemClass = 'w-full text-left text-white hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500';
 
   return (
 
@@ -43,7 +61,13 @@ const Header = () => {
         <div className="flex items-center">
 
           {authUser && (
-            <CustomButton onClick={toggleSidebar} className="text-white hover:bg-gray-700">
+            <CustomButton
+              onClick={toggleSidebar}
+              className="text-white hover:bg-gray-700"
+              aria-label="Open menu"
+              aria-expanded={isSidebarOpen}
+              aria-controls="sidebar-nav"
+            >
               <Menu className="h-6 w-6" />
             </CustomButton>
           )}
@@ -76,119 +100,75 @@ const Header = () => {
 
       </div>
 
-      {/* Sidebar */}
-
       {authUser && (
+        <>
+          {/* Backdrop */}
+          {isSidebarOpen && (
+            <div
+              className="fixed inset-0 bg-black/40 z-40"
+              aria-hidden="true"
+              onClick={closeSidebar}
+            />
+          )}
 
-        <div className={`fixed top-0 left-0 h-full w-64 bg-gray-900 p-4 z-50 transform transition-transform duration-300 ease-in-out ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-
-          <CustomButton
-            onClick={toggleSidebar}
-            className="absolute top-4 right-4 text-white hover:bg-gray-800"
+          {/* Sidebar — hidden from keyboard/AT (via inert) while closed */}
+          <div
+            id="sidebar-nav"
+            aria-hidden={!isSidebarOpen}
+            {...(isSidebarOpen ? {} : { inert: '' })}
+            className={`fixed top-0 left-0 h-full w-64 bg-gray-900 p-4 z-50 transform transition-transform duration-300 ease-in-out ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}
           >
-            <X className="h-6 w-6" />
-          </CustomButton>
 
-          <nav className="mt-8">
+            <CustomButton
+              onClick={closeSidebar}
+              className="absolute top-4 right-4 text-white hover:bg-gray-800"
+              aria-label="Close menu"
+            >
+              <X className="h-6 w-6" />
+            </CustomButton>
 
-            <ul className="space-y-4">
+            <nav className="mt-8">
 
-              <li>
-                <CustomButton
-                  onClick={() => handleLinkClick('/dashboard')}
-                  className="w-full text-left text-white hover:bg-gray-800"
-                >
-                  <Home className="inline-block mr-2 h-4 w-4" />
-                  Dashboard
-                </CustomButton>
-              </li>
+              <ul className="space-y-4">
 
-              <li>
-                <CustomButton
-                  onClick={() => handleLinkClick('/courses')}
-                  className="w-full text-left text-white hover:bg-gray-800"
-                >
-                  <Book className="inline-block mr-2 h-4 w-4" />
-                  Courses
-                </CustomButton>
-              </li>
+                {NAV_ITEMS.map(({ label, icon: Icon, path }) => (
+                  <li key={path + label}>
+                    <CustomButton
+                      onClick={() => handleLinkClick(path)}
+                      className={navItemClass}
+                    >
+                      <Icon className="inline-block mr-2 h-4 w-4" />
+                      {label}
+                    </CustomButton>
+                  </li>
+                ))}
 
-              <li>
-                <CustomButton
-                  onClick={() => handleLinkClick('/journals')}
-                  className="w-full text-left text-white hover:bg-gray-800"
-                >
-                  <Newspaper className="inline-block mr-2 h-4 w-4" />
-                  Journals
-                </CustomButton>
-              </li>
+                <li>
+                  <CustomButton
+                    onClick={() => handleLinkClick(`/user/${authUser.id}/update`)}
+                    className={navItemClass}
+                  >
+                    <User className="inline-block mr-2 h-4 w-4" />
+                    Update Profile
+                  </CustomButton>
+                </li>
 
-              <li>
-                <CustomButton
-                  onClick={() => handleLinkClick('/books')}
-                  className="w-full text-left text-white hover:bg-gray-800"
-                >
-                  <Book className="inline-block mr-2 h-4 w-4" />
-                  Books
-                </CustomButton>
-              </li>
+                <li>
+                  <CustomButton
+                    onClick={() => handleLinkClick('/signout')}
+                    className="w-full text-left bg-red-600 hover:bg-red-700 text-white focus:outline-none focus:ring-2 focus:ring-red-400"
+                  >
+                    <LogOut className="inline-block mr-2 h-4 w-4" />
+                    Sign Out
+                  </CustomButton>
+                </li>
 
-              <li>
-                <CustomButton
-                  onClick={() => handleLinkClick('/conferences')}
-                  className="w-full text-left text-white hover:bg-gray-800"
-                >
-                  <Briefcase className="inline-block mr-2 h-4 w-4" />
-                  Conferences
-                </CustomButton>
-              </li>
+              </ul>
 
-              <li>
-                <CustomButton
-                  onClick={() => handleLinkClick('/patents')}
-                  className="w-full text-left text-white hover:bg-gray-800"
-                >
-                  <PenTool className="inline-block mr-2 h-4 w-4" />
-                  Patents
-                </CustomButton>
-              </li>
+            </nav>
 
-              <li>
-                <CustomButton
-                  onClick={() => handleLinkClick('/events')}
-                  className="w-full text-left text-white hover:bg-gray-800"
-                >
-                  <Calendar className="inline-block mr-2 h-4 w-4" />
-                  Events
-                </CustomButton>
-              </li>
-
-              <li>
-                <CustomButton
-                  onClick={() => handleLinkClick(`/user/${authUser.id}/update`)}
-                  className="w-full text-left text-white hover:bg-gray-800"
-                >
-                  <User className="inline-block mr-2 h-4 w-4" />
-                  Update Profile
-                </CustomButton>
-              </li>
-
-              <li>
-                <CustomButton
-                  onClick={handleSignOut}
-                  className="w-full text-left bg-red-600 hover:bg-red-700 text-white"
-                >
-                  <LogOut className="inline-block mr-2 h-4 w-4" />
-                  Sign Out
-                </CustomButton>
-              </li>
-
-            </ul>
-
-          </nav>
-
-        </div>
-
+          </div>
+        </>
       )}
 
     </header>

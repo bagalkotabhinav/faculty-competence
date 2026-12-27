@@ -72,12 +72,25 @@ const ResourceList = ({ resource }) => {
 
           <tbody>
 
-            {items.map(item => (
+            {items.map(item => {
+
+              const openItem = () => navigate(`/${resource}/${item.id}`);
+
+              return (
 
               <tr
                 key={item.id}
-                className="cursor-pointer hover:bg-gray-50"
-                onClick={() => navigate(`/${resource}/${item.id}`)}
+                role="button"
+                tabIndex={0}
+                aria-label={`View ${item.title}`}
+                className="cursor-pointer hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500"
+                onClick={openItem}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openItem();
+                  }
+                }}
               >
 
                 {config.tableFields.map(field => (
@@ -94,7 +107,8 @@ const ResourceList = ({ resource }) => {
 
               </tr>
 
-            ))}
+              );
+            })}
 
           </tbody>
 

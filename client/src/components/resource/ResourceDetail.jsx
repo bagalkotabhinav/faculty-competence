@@ -14,6 +14,8 @@ const ResourceDetail = ({ resource }) => {
 
   const [item, setItem] = useState({});
   const [isLoading, setIsLoading] = useState(true);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const config = resourceConfig[resource];
 
@@ -42,6 +44,8 @@ const ResourceDetail = ({ resource }) => {
 
   const handleDelete = () => {
 
+    setIsDeleting(true);
+
     context.data.deleteResource(resource, id, authUser.token)
       .then(() => navigate(`/${resource}`))
       .catch(() => navigate("/error"));
@@ -54,36 +58,68 @@ const ResourceDetail = ({ resource }) => {
 
     <div className="max-w-3xl mx-auto p-6">
 
-      <div className="flex flex-wrap gap-3 mb-6">
+      {confirmingDelete ? (
 
-        {authUser.id === item.userid && (
-
-          <>
-            <Link
-              to={`/${resource}/${id}/update`}
-              className="py-2 px-4 rounded-md text-white bg-blue-600 hover:bg-blue-700"
-            >
-              Update {config.title}
-            </Link>
-
-            <button
-              className="py-2 px-4 rounded-md text-white bg-red-600 hover:bg-red-700"
-              onClick={handleDelete}
-            >
-              Delete {config.title}
-            </button>
-          </>
-
-        )}
-
-        <Link
-          to={`/${resource}`}
-          className="py-2 px-4 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-gray-50"
+        <div
+          role="alertdialog"
+          aria-label={`Confirm deleting this ${config.title.toLowerCase()}`}
+          className="mb-6 rounded-md border border-red-200 bg-red-50 p-4"
         >
-          Return to List
-        </Link>
+          <p className="text-red-700 font-medium mb-3">
+            Delete this {config.title.toLowerCase()}? This can't be undone.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <button
+              className="py-2 px-4 rounded-md text-white bg-red-600 hover:bg-red-700 disabled:opacity-60"
+              onClick={handleDelete}
+              disabled={isDeleting}
+            >
+              {isDeleting ? "Deleting…" : `Yes, delete ${config.title}`}
+            </button>
+            <button
+              className="py-2 px-4 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-gray-50"
+              onClick={() => setConfirmingDelete(false)}
+              disabled={isDeleting}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
 
-      </div>
+      ) : (
+
+        <div className="flex flex-wrap gap-3 mb-6">
+
+          {authUser.id === item.userid && (
+
+            <>
+              <Link
+                to={`/${resource}/${id}/update`}
+                className="py-2 px-4 rounded-md text-white bg-blue-600 hover:bg-blue-700"
+              >
+                Update {config.title}
+              </Link>
+
+              <button
+                className="py-2 px-4 rounded-md text-white bg-red-600 hover:bg-red-700"
+                onClick={() => setConfirmingDelete(true)}
+              >
+                Delete {config.title}
+              </button>
+            </>
+
+          )}
+
+          <Link
+            to={`/${resource}`}
+            className="py-2 px-4 rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-gray-50"
+          >
+            Return to List
+          </Link>
+
+        </div>
+
+      )}
 
       <div className="bg-white rounded-lg shadow-md p-8">
 
