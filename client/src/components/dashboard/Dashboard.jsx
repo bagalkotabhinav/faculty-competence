@@ -120,9 +120,9 @@ export default function Dashboard() {
                 {avatar}
               </span>
               <div className="pb-1">
-                <h1 className="page-title">{fullName}</h1>
+                <h1 className="page-title pb-0.5">{fullName}</h1>
                 {authUser.affiliation && (
-                  <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
+                  <p className="mt-2 flex items-center gap-1.5 text-sm text-slate-500">
                     <Building className="h-4 w-4" />
                     {authUser.affiliation}
                   </p>
