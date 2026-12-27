@@ -14,16 +14,18 @@ import {
 } from 'recharts';
 
 // One color + icon per entity, reused across every chart and card so a given
-// activity always reads as the same color. Hues are the validated categorical
-// palette (dataviz skill), assigned so the bar/line series land on adjacent
-// palette slots that clear the colorblind-safety gates.
+// activity always reads as the same color. Colours are the Okabe–Ito
+// colourblind-safe qualitative palette; the four publication series
+// (journals/conferences/books/patents) are the mutually-cleanest four, and the
+// set was checked with the dataviz validator (normal-vision ΔE ≥ 15; CVD in the
+// safe floor band, relieved by the legends and segment gaps present on charts).
 const SERIES = {
-  courses: { label: 'Courses', color: '#ee7fac', icon: BookOpen, route: '/courses' },
-  journals: { label: 'Journals', color: '#257de0', icon: FileText, route: '/journals' },
-  books: { label: 'Books', color: '#00b894', icon: Book, route: '/books' },
-  conferences: { label: 'Conferences', color: '#f47230', icon: Briefcase, route: '/conferences' },
-  patents: { label: 'Patents', color: '#f2a600', icon: PenTool, route: '/patents' },
-  events: { label: 'Events', color: '#008a17', icon: Calendar, route: '/events' },
+  courses: { label: 'Courses', color: '#d55e00', icon: BookOpen, route: '/courses' },
+  journals: { label: 'Journals', color: '#0072b2', icon: FileText, route: '/journals' },
+  books: { label: 'Books', color: '#009e73', icon: Book, route: '/books' },
+  conferences: { label: 'Conferences', color: '#e69f00', icon: Briefcase, route: '/conferences' },
+  patents: { label: 'Patents', color: '#cc79a7', icon: PenTool, route: '/patents' },
+  events: { label: 'Events', color: '#56b4e9', icon: Calendar, route: '/events' },
 };
 
 const RESOURCE_KEYS = Object.keys(SERIES);
@@ -110,70 +112,67 @@ export default function Dashboard() {
   return (
     <div className="page animate-fade-in-up">
 
-      {/* Profile hero */}
-      <section className="card mb-6 overflow-hidden">
-        <div className="h-20 bg-gradient-to-r from-brand-600 via-brand-500 to-violet-500" />
-        <div className="px-6 pb-6">
-          <div className="-mt-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex items-end gap-4">
-              <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl border-4 border-white bg-brand-600 text-2xl font-bold text-white shadow-md">
-                {avatar}
-              </span>
-              <div className="pb-1">
-                <h1 className="page-title pb-0.5">{fullName}</h1>
-                {authUser.affiliation && (
-                  <p className="mt-2 flex items-center gap-1.5 text-sm text-slate-500">
-                    <Building className="h-4 w-4" />
-                    {authUser.affiliation}
-                  </p>
-                )}
-              </div>
+      {/* Profile */}
+      <section className="card mb-6 p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex items-center gap-4">
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-slate-900 text-lg font-semibold text-white">
+              {avatar}
+            </span>
+            <div>
+              <h1 className="page-title">{fullName}</h1>
+              {authUser.affiliation && (
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
+                  <Building className="h-4 w-4 shrink-0" />
+                  {authUser.affiliation}
+                </p>
+              )}
             </div>
-            <button
-              type="button"
-              onClick={() => navigate(`/user/${authUser.id}/update`)}
-              className="btn btn-secondary self-start sm:self-auto"
-            >
-              <Pencil className="h-4 w-4" />
-              Edit profile
-            </button>
           </div>
+          <button
+            type="button"
+            onClick={() => navigate(`/user/${authUser.id}/update`)}
+            className="btn btn-secondary self-start"
+          >
+            <Pencil className="h-4 w-4" />
+            Edit profile
+          </button>
+        </div>
 
-          <div className="mt-5 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-2">
-            <div className="flex items-center gap-2 text-sm text-slate-600">
-              <Mail className="h-4 w-4 shrink-0 text-slate-400" />
-              <span className="truncate">{authUser.emailAddress}</span>
-            </div>
-            {authUser.homepage && (
-              <div className="flex items-center gap-2 text-sm text-slate-600">
-                <Globe className="h-4 w-4 shrink-0 text-slate-400" />
-                <a
-                  href={authUser.homepage}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 truncate text-brand-600 hover:text-brand-700 hover:underline"
-                >
-                  {authUser.homepage}
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                </a>
-              </div>
-            )}
-            {interests.length > 0 && (
-              <div className="flex items-start gap-2 text-sm text-slate-600 sm:col-span-2">
-                <Tag className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-                <div className="flex flex-wrap gap-2">
-                  {interests.map((interest) => (
-                    <span key={interest} className="badge">{interest}</span>
-                  ))}
-                </div>
-              </div>
-            )}
+        <div className="mt-5 grid gap-x-8 gap-y-3 border-t border-slate-100 pt-5 sm:grid-cols-2">
+          <div className="flex items-center gap-2 text-sm text-slate-600">
+            <Mail className="h-4 w-4 shrink-0 text-slate-400" />
+            <span className="truncate">{authUser.emailAddress}</span>
           </div>
+          {authUser.homepage && (
+            <div className="flex items-center gap-2 text-sm text-slate-600">
+              <Globe className="h-4 w-4 shrink-0 text-slate-400" />
+              <a
+                href={authUser.homepage}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 truncate text-brand-600 hover:underline"
+              >
+                {authUser.homepage}
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+              </a>
+            </div>
+          )}
+          {interests.length > 0 && (
+            <div className="flex items-start gap-2 text-sm text-slate-600 sm:col-span-2">
+              <Tag className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+              <div className="flex flex-wrap gap-2">
+                {interests.map((interest) => (
+                  <span key={interest} className="badge">{interest}</span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
       {/* Stat cards */}
-      <section className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      <section className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {RESOURCE_KEYS.map((key) => {
           const { label, color, icon: Icon, route } = SERIES[key];
           return (
@@ -182,18 +181,15 @@ export default function Dashboard() {
               type="button"
               aria-label={`View ${label}`}
               onClick={() => navigate(route)}
-              className="card group p-4 text-left transition-shadow hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+              className="card p-4 text-left transition-colors hover:border-slate-300 hover:bg-slate-50/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
             >
-              <span
-                className="grid h-10 w-10 place-items-center rounded-lg"
-                style={{ backgroundColor: `${color}1a`, color }}
-              >
-                <Icon className="h-5 w-5" />
-              </span>
-              <p className="mt-3 text-3xl font-bold tabular-nums text-slate-900">
-                {isLoading ? '—' : counts[key]}
-              </p>
-              <p className="text-sm font-medium text-slate-500">{label}</p>
+              <div className="flex items-center justify-between">
+                <p className="text-2xl font-semibold tabular-nums text-slate-900">
+                  {isLoading ? '—' : counts[key]}
+                </p>
+                <Icon className="h-4 w-4" style={{ color }} aria-hidden="true" />
+              </div>
+              <p className="mt-1 text-sm text-slate-500">{label}</p>
             </button>
           );
         })}
@@ -203,7 +199,7 @@ export default function Dashboard() {
       <section className="grid gap-6 lg:grid-cols-5">
         {/* Distribution */}
         <div className="card p-6 lg:col-span-2">
-          <h2 className="text-lg font-semibold text-slate-900">Activity distribution</h2>
+          <h2 className="section-title">Activity distribution</h2>
           <p className="page-subtitle mb-4">{totalActivities} total records</p>
           {pieData.length === 0 ? (
             <EmptyChart />
@@ -237,7 +233,7 @@ export default function Dashboard() {
 
         {/* Publications per year (bar) */}
         <div className="card p-6 lg:col-span-3">
-          <h2 className="text-lg font-semibold text-slate-900">Publications per year</h2>
+          <h2 className="section-title">Publications per year</h2>
           <p className="page-subtitle mb-4">Last 4 years</p>
           <ResponsiveContainer width="100%" height={280}>
             <BarChart data={yearlyData} barGap={2} barCategoryGap="20%">
@@ -255,7 +251,7 @@ export default function Dashboard() {
 
         {/* Research output over time (line) */}
         <div className="card p-6 lg:col-span-5">
-          <h2 className="text-lg font-semibold text-slate-900">Research output over time</h2>
+          <h2 className="section-title">Research output over time</h2>
           <p className="page-subtitle mb-4">Trend across the last 4 years</p>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={yearlyData}>

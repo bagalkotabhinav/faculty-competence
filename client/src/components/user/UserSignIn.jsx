@@ -41,10 +41,10 @@ const UserSignIn = () => {
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-10">
       <div className="w-full max-w-md animate-fade-in-up">
         <div className="mb-6 flex flex-col items-center text-center">
-          <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md">
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-slate-900 text-white">
             <GraduationCap className="h-6 w-6" />
           </span>
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">Welcome back</h1>
+          <h1 className="mt-4 text-2xl font-semibold tracking-tight text-slate-900">Welcome back</h1>
           <p className="mt-1 text-sm text-slate-500">Sign in to your FCMS account</p>
         </div>
 
@@ -52,7 +52,7 @@ const UserSignIn = () => {
           {errors.length ? (
             <div className="errors">
               <h3 className="errors-title">Sign in unsuccessful</h3>
-              <p className="text-sm text-rose-600">
+              <p className="text-sm text-red-600">
                 Please check your email address and password and try again.
               </p>
             </div>

@@ -57,14 +57,14 @@ const ResourceDetail = ({ resource }) => {
         <div
           role="alertdialog"
           aria-label={`Confirm deleting this ${config.title.toLowerCase()}`}
-          className="mb-6 flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4"
+          className="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4"
         >
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" />
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-500" />
           <div className="flex-1">
-            <p className="font-medium text-rose-800">
+            <p className="font-medium text-red-800">
               Delete this {config.title.toLowerCase()}?
             </p>
-            <p className="mt-0.5 text-sm text-rose-600">This action can't be undone.</p>
+            <p className="mt-0.5 text-sm text-red-600">This action can't be undone.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button className="btn btn-danger" onClick={handleDelete} disabled={isDeleting}>
                 {isDeleting ? "Deleting…" : "Yes, delete"}
@@ -104,10 +104,10 @@ const ResourceDetail = ({ resource }) => {
       )}
 
       <div className="card p-6 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-widest text-brand-600">
+        <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
           {config.title}
         </p>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">{item.title}</h1>
+        <h1 className="mt-1.5 text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">{item.title}</h1>
 
         <dl className="mt-6 divide-y divide-slate-100">
           {config.fields.slice(1).map(field => (

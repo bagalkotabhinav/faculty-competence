@@ -11,7 +11,7 @@ const NotFound = () => {
         <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-50 text-brand-600">
           <Compass className="h-7 w-7" />
         </span>
-        <h2 className="mt-5 text-xl font-bold text-slate-900">Page not found</h2>
+        <h2 className="mt-5 text-xl font-semibold text-slate-900">Page not found</h2>
         <p className="mt-2 text-sm text-slate-500">
           Sorry! We couldn't find the page you're looking for.
         </p>

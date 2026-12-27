@@ -100,7 +100,7 @@ const ResourceList = ({ resource }) => {
                       role="button"
                       tabIndex={0}
                       aria-label={`View ${item.title}`}
-                      className="cursor-pointer transition-colors hover:bg-brand-50/60 focus:outline-none focus-visible:bg-brand-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500"
+                      className="cursor-pointer transition-colors hover:bg-slate-50 focus:outline-none focus-visible:bg-slate-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500"
                       onClick={openItem}
                       onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") {

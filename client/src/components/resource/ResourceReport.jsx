@@ -48,7 +48,7 @@ const ResourceReport = ({ resource }) => {
 
       <div className="card bg-white p-8 text-black print:border-0 print:shadow-none">
 
-        <h1 className="mb-6 border-b-2 border-slate-800 pb-4 text-center text-3xl font-bold">
+        <h1 className="mb-6 border-b border-slate-200 pb-4 text-center text-2xl font-semibold tracking-tight">
           {config.title} Report
         </h1>
 

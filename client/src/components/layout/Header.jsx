@@ -63,12 +63,12 @@ const Header = () => {
           )}
 
           <Link to={authUser ? '/dashboard' : '/'} className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-sm">
-              <GraduationCap className="h-5 w-5" />
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-slate-900 text-white">
+              <GraduationCap className="h-[18px] w-[18px]" />
             </span>
             <span className="flex flex-col leading-none">
-              <span className="text-base font-bold tracking-tight text-slate-900">FCMS</span>
-              <span className="hidden text-[11px] text-slate-500 sm:block">Faculty Competence</span>
+              <span className="text-[15px] font-semibold tracking-tight text-slate-900">FCMS</span>
+              <span className="hidden text-[11px] text-slate-400 sm:block">Faculty Competence</span>
             </span>
           </Link>
         </div>
@@ -83,7 +83,7 @@ const Header = () => {
                 <p className="text-xs leading-tight text-slate-500">{authUser.designation}</p>
               )}
             </div>
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-100 text-sm font-bold text-brand-700">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-slate-900 text-xs font-semibold text-white">
               {initials(authUser)}
             </span>
           </div>
@@ -114,10 +114,10 @@ const Header = () => {
           >
             <div className="mb-6 flex items-center justify-between px-2">
               <span className="flex items-center gap-2.5">
-                <span className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 text-white">
-                  <GraduationCap className="h-5 w-5" />
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-white text-slate-900">
+                  <GraduationCap className="h-[18px] w-[18px]" />
                 </span>
-                <span className="text-base font-bold tracking-tight">FCMS</span>
+                <span className="text-[15px] font-semibold tracking-tight">FCMS</span>
               </span>
               <button
                 type="button"
@@ -129,8 +129,8 @@ const Header = () => {
               </button>
             </div>
 
-            <div className="mb-4 flex items-center gap-3 rounded-lg bg-slate-800/60 px-3 py-3">
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-500 text-sm font-bold text-white">
+            <div className="mb-4 flex items-center gap-3 rounded-lg bg-white/5 px-3 py-3">
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-sm font-semibold text-white">
                 {initials(authUser)}
               </span>
               <div className="min-w-0">
@@ -169,7 +169,7 @@ const Header = () => {
             <button
               type="button"
               onClick={() => handleLinkClick('/signout')}
-              className="mt-2 flex w-full items-center gap-3 rounded-lg bg-rose-600/90 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-rose-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+              className="mt-2 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
             >
               <LogOut className="h-4 w-4 shrink-0" />
               Sign Out

@@ -11,7 +11,7 @@ const Forbidden = () => {
         <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-amber-50 text-amber-600">
           <ShieldAlert className="h-7 w-7" />
         </span>
-        <h2 className="mt-5 text-xl font-bold text-slate-900">Access denied</h2>
+        <h2 className="mt-5 text-xl font-semibold text-slate-900">Access denied</h2>
         <p className="mt-2 text-sm text-slate-500">You don't have permission to view this page.</p>
         <button className="btn btn-primary mt-6" onClick={() => navigate('/')}>
           Back to Home
