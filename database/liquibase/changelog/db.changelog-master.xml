@@ -11,4 +11,11 @@
             splitStatements="true"
             stripComments="true"/>
     </changeSet>
+    <changeSet id="002-normalize-schema" author="fcms">
+        <sqlFile
+            path="changesets/002-normalize-schema.sql"
+            relativeToChangelogFile="true"
+            splitStatements="true"
+            stripComments="true"/>
+    </changeSet>
 </databaseChangeLog>

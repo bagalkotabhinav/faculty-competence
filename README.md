@@ -17,12 +17,16 @@ This project streamlines faculty competence management, making it easier for fac
 
 ## Technologies Used
 
-- **Frontend**: React, React Router DOM, Tailwind CSS, Reactstrap, Recharts, Axios, Lucide React, html2pdf.js
+- **Frontend**: React 18, Vite, React Router DOM, Tailwind CSS, Recharts, Lucide React
 - **Backend**: Node.js, Express, Sequelize ORM
-- **Database**: MySQL
+- **Database**: MySQL (schema managed with Liquibase)
 - **Authentication**: JWT (`jsonwebtoken`) & `js-cookie` for session management
 - **Security**: Helmet, express-rate-limit, HPP (HTTP Parameter Pollution protection), CORS, bcrypt
 - **Dev Tools**: Nodemon, Concurrently, Morgan
+
+PDF reports are produced from the in-browser report view via the browser's
+built-in "Save as PDF" print dialog (the **Download PDF** button on each
+report page).
 
 ## Getting Started
 
@@ -102,11 +106,13 @@ Schema setup is managed separately from the API by Liquibase. Use `./database/sc
 ### In `/client`
 
 - `npm install`: Installs frontend dependencies.
-- `npm start`: Starts the React development server.
+- `npm run dev` (alias `npm start`): Starts the Vite development server.
+- `npm run build`: Builds the production bundle into `client/build`.
+- `npm run preview`: Serves the production build locally.
 
-## Testing the API with Postman
+## Testing the API
 
-To test the backend API, use Postman or any other API testing tool. Import the sample requests from the `PostmanCollection` folder to easily test all endpoints.
+Use Postman, `curl`, or any other HTTP client against the endpoints listed below. Each protected endpoint expects an `Authorization: Bearer <jwt>` header obtained from `POST /api/login`.
 
 ## API Endpoints
 
@@ -142,8 +148,9 @@ faculty-competence/
 │       │   ├── user/      # Auth components
 │       │   ├── layout/    # Header & layout
 │       │   └── errors/    # Error pages
-│       ├── App.js         # Main routing
-│       ├── Context.js     # Global state via Context API
+│       ├── main.jsx       # Vite entry point (React 18 createRoot)
+│       ├── App.jsx        # Main routing
+│       ├── Context.jsx    # Global state via Context API
 │       ├── Data.js        # API utility functions
 │       └── resources/
 │           └── config.js  # Resource field definitions

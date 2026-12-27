@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-slate-50 text-slate-700;
+    min-height: 100vh;
+  }
+  /* Slightly tighten Inter's default tracking on large headings. */
+  h1, h2, h3 {
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  /* Page shell */
+  .page {
+    @apply mx-auto w-full max-w-5xl px-4 py-10 sm:px-6;
+  }
+  .page-narrow {
+    @apply mx-auto w-full max-w-2xl px-4 py-10 sm:px-6;
+  }
+  .page-title {
+    @apply text-xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-2xl;
+  }
+  .page-subtitle {
+    @apply mt-1 text-sm text-slate-500;
+  }
+  .section-title {
+    @apply text-base font-semibold text-slate-900;
+  }
+
+  /* Surfaces — flat, border-defined, barely-there shadow */
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium
+           transition-colors duration-150 focus:outline-none focus-visible:ring-2
+           focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  /* Primary action = near-black, not a loud hue */
+  .btn-primary {
+    @apply bg-slate-900 text-white hover:bg-slate-700 focus-visible:ring-slate-900;
+  }
+  .btn-secondary {
+    @apply border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 focus-visible:ring-slate-400;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500;
+  }
+
+  /* Forms */
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900
+           placeholder:text-slate-400 focus:border-brand-500 focus:outline-none
+           focus:ring-2 focus:ring-brand-500/20;
+  }
+
+  /* Validation error panel */
+  .errors {
+    @apply mb-6 rounded-lg border border-red-200 bg-red-50 p-4;
+  }
+  .errors-title {
+    @apply mb-2 text-sm font-semibold text-red-700;
+  }
+  .errors-list {
+    @apply list-inside list-disc space-y-1 text-sm text-red-600;
+  }
+
+  /* Pill/badge — neutral by default */
+  .badge {
+    @apply inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600;
+  }
+}
+
+/* Report pages are printed to PDF via the browser. Hide everything that is
+   not the report itself and give the printed page sensible margins. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  @page {
+    margin: 1.5cm;
+  }
+}
