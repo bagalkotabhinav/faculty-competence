@@ -1,24 +1,26 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import { Route, Routes, Navigate, useLocation } from "react-router-dom";
 
+// Eager: shell and small always-available pages.
 import Header from "./components/layout/Header";
-import Dashboard from "./components/dashboard/Dashboard";
-
-import UserSignIn from "./components/user/UserSignIn";
-import UserSignUp from "./components/user/UserSignUp";
-import UserSignOut from "./components/user/UserSignOut";
-import UpdateUser from "./components/user/UpdateUser";
+import Loading from "./components/layout/Loading";
+import PrivateRoute from "./PrivateRoute";
 
 import NotFound from "./components/errors/NotFound";
 import Forbidden from "./components/errors/Forbidden";
 import UnhandledError from "./components/errors/UnhandledError";
 
-import PrivateRoute from "./PrivateRoute";
-
-import ResourceList from "./components/resource/ResourceList";
-import ResourceDetail from "./components/resource/ResourceDetail";
-import ResourceForm from "./components/resource/ResourceForm";
-import ResourceReport from "./components/resource/ResourceReport";
+// Lazy: route-level pages are split into their own chunks (the dashboard pulls
+// in the heavy charting library, so it stays out of the initial bundle).
+const Dashboard = lazy(() => import("./components/dashboard/Dashboard"));
+const UserSignIn = lazy(() => import("./components/user/UserSignIn"));
+const UserSignUp = lazy(() => import("./components/user/UserSignUp"));
+const UserSignOut = lazy(() => import("./components/user/UserSignOut"));
+const UpdateUser = lazy(() => import("./components/user/UpdateUser"));
+const ResourceList = lazy(() => import("./components/resource/ResourceList"));
+const ResourceDetail = lazy(() => import("./components/resource/ResourceDetail"));
+const ResourceForm = lazy(() => import("./components/resource/ResourceForm"));
+const ResourceReport = lazy(() => import("./components/resource/ResourceReport"));
 
 import { resourceConfig } from "./resources/config";
 
@@ -36,6 +38,7 @@ function App() {
       {!isReportPage && <Header />}
 
       <main>
+        <Suspense fallback={<Loading />}>
         <Routes>
 
           <Route path="/" element={<Navigate replace to="/dashboard" />} />
@@ -92,6 +95,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
 
         </Routes>
+        </Suspense>
       </main>
 
     </div>

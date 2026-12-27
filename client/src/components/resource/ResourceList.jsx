@@ -11,7 +11,6 @@ const ResourceList = ({ resource }) => {
   const navigate = useNavigate();
 
   const [items, setItems] = useState([]);
-  const [filteredItems, setFilteredItems] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const config = resourceConfig[resource];
@@ -25,7 +24,6 @@ const ResourceList = ({ resource }) => {
 
         // The API already returns only the authenticated user's records.
         setItems(response);
-        setFilteredItems(response);
         setIsLoading(false);
 
       })
@@ -74,7 +72,7 @@ const ResourceList = ({ resource }) => {
 
           <tbody>
 
-            {filteredItems.map(item => (
+            {items.map(item => (
 
               <tr
                 key={item.id}

@@ -106,11 +106,13 @@ Schema setup is managed separately from the API by Liquibase. Use `./database/sc
 ### In `/client`
 
 - `npm install`: Installs frontend dependencies.
-- `npm start`: Starts the React development server.
+- `npm run dev` (alias `npm start`): Starts the Vite development server.
+- `npm run build`: Builds the production bundle into `client/build`.
+- `npm run preview`: Serves the production build locally.
 
-## Testing the API with Postman
+## Testing the API
 
-To test the backend API, use Postman or any other API testing tool. Import the sample requests from the `PostmanCollection` folder to easily test all endpoints.
+Use Postman, `curl`, or any other HTTP client against the endpoints listed below. Each protected endpoint expects an `Authorization: Bearer <jwt>` header obtained from `POST /api/login`.
 
 ## API Endpoints
 
