@@ -7,6 +7,3 @@ data:
   DB_NAME: "faculty_db"
   DB_PORT: "3306"
   PORT: "5000"
-
-prometheus:
-  release: monitoring
